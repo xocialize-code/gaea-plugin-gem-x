@@ -1,0 +1,23 @@
+gaea-plugin-gem-x
+Copyright 2026 Xocialize LLC
+
+The plugin's code is under the Apache License 2.0 (LICENSE). It links mlx-gemx-swift, a translation to Swift, with changes,
+of parts of these projects, all under the Apache License 2.0:
+
+  GEM-X (https://github.com/NVlabs/GEM-X @ 4aef145), Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES
+  SOMA-X (py-soma-x 0.3.3), Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES
+  Hugging Face Transformers (models/dinov3_vit), Copyright 2025 Meta AI and The HuggingFace Inc. team
+
+It also links MLX and mlx-swift, Copyright (c) 2023 Apple Inc., under the MIT License.
+
+The model's weights are not in this bundle. The worker fetches them from NVIDIA's page, https://huggingface.co/nvidia/GEM-X,
+and converts them on the user's Mac:
+
+  Licensed by NVIDIA Corporation under the NVIDIA Open Model License
+    https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+  Built with DINOv3, under Meta's DINOv3 License
+    https://ai.meta.com/resources/models-and-libraries/dinov3-license/
+  They may also come from Meta's SAM 3D Body, which NVIDIA does not state. Meta's SAM License would then apply too
+    https://github.com/facebookresearch/sam-3d-body/blob/main/LICENSE
+
+This plugin is not affiliated with or endorsed by NVIDIA or Meta.
