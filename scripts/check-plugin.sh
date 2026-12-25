@@ -21,7 +21,7 @@ SPEC=${GAEA_SPEC_ROOT:-$ROOT/../gaea-mes-media-server}
 B=$ROOT/dist/$NAME.gaeaplugin
 PARAMS=${CHECK_PARAMS:-'{"start_s":0.2,"end_s":1,"camera":"still"}'}
 # The weights: no download in a check. The models root holds NVIDIA's files or the conversion made from them.
-MODELS=${CHECK_MODELS_ROOT:?a models root with GEM-X in it}
+MODELS=${CHECK_MODELS_ROOT:-}
 step() { print -P "%B==> $*%b" }
 
 step "build gaea-plugin-check"
@@ -47,6 +47,7 @@ gpu=yes
 system_profiler SPDisplaysDataType 2>/dev/null | grep -q "Metal Support" || gpu=no
 if [[ $gpu == no ]]; then
   [[ ${CHECK_GPU:-auto} == required ]] && { print -u2 "no Metal device, and CHECK_GPU=required"; exit 1 }
+  [[ -n $MODELS ]] || { MODELS=$TOOLS/models; mkdir -p $MODELS }   # nothing is loaded, so an empty one does
   step "no Metal device here: checking signature, launch and hello only (run scripts/check-plugin.sh on a Mac for the GPU half)"
   $TOOLS/gaea-plugin-check $B --no-run --models-root "$MODELS" --session $ROOT/dist/check-session.gpp | tee $ROOT/dist/check.log
   python3 $SPEC/tools/validate.py --transcript $ROOT/dist/check-session.gpp
@@ -54,6 +55,7 @@ if [[ $gpu == no ]]; then
   exit 0
 fi
 
+[[ -n $MODELS ]] || { print -u2 "CHECK_MODELS_ROOT: a models root with GEM-X in it is needed for the GPU half"; exit 1 }
 step "drive $NAME.gaeaplugin over GPP"
 $TOOLS/gaea-plugin-check $B --operation motion.capture --model gem-x --lane fp16 --params $PARAMS \
   --input "video=$ROOT/Tests/Fixtures/dance.mp4" \

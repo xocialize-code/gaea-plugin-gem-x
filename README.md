@@ -54,8 +54,8 @@ runs no pickle code. The conversion (3.7 GB) is stored beside them in the models
 
 ## Checked
 
-Measured on 2026-12-25 on an M5 Max (128 GB, macOS 27.4) with a local build of Gaea 1.18.0, using the local signed bundle through
-Gaea's release stand-in (`tools/acceptance-gem-x.sh`). The evidence is in the trial folder, `GEM-X-trial/step8/gaea`.
+Measured on 2026-12-25 on an M5 Max (128 GB, macOS 27.4) by `tools/acceptance-gem-x.sh`, with the signed bundle through Gaea's release
+stand-in: `first` with a local build of Gaea 1.18.0, the others with the published one. The test videos and the evidence aren't public.
 
 | Part | Result |
 |---|---|
@@ -63,7 +63,7 @@ Gaea's release stand-in (`tools/acceptance-gem-x.sh`). The evidence is in the tr
 | `asks`: each parameter and warning, the bar | **15 passed, 0 failed** |
 | `refusals`: each error, cancelling | **16 passed, 0 failed.** The worker stops within 0.01 s of a cancel, and the same worker then gives the same clip |
 | `same`: 14 films and ten real clips | **2 passed, 0 failed.** Every clip has the same numbers as `gem-x-inproc`'s, which runs the same package without Gaea |
-| `minute`: a minute of 1080p | **9 passed, 0 failed.** 80.4 s (1.34 s for each second), 4.14 GB at most. Cancelled in the middle, the worker stops within 0.03 s |
+| `minute`: a minute of 1080p | **9 passed, 0 failed.** 79.4 s (1.32 s for each second), 4.14 GB at most. Cancelled in the middle, the worker stops within 0.03 s |
 | `suite`: MES's conformance suite | **40 passed, 0 failed**, 97 skipped (operations this plugin doesn't have). All 12 Motion tests pass |
 
 - **The bar** never goes backwards, is never still for more than 0.8 s during a run, and gives each phase the share of the bar that it takes of the time. On the very first use the download has a bar of its own, and the

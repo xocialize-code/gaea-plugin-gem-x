@@ -1,5 +1,5 @@
 {
-  "originHash" : "78200b5666c6492272ff3980784e6e21901014edd7992480647d986e38684c43",
+  "originHash" : "d3967c9af72d1eae947391dff53e4d0c81e4e4ab814a7a8be71071299c3a720d",
   "pins" : [
     {
       "identity" : "designscaffold",
@@ -26,6 +26,15 @@
       "state" : {
         "revision" : "2f243b869f777c0b0bd9317f9ef96cd00bedb5e3",
         "version" : "0.88.0"
+      }
+    },
+    {
+      "identity" : "mlx-gemx-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/xocialize/mlx-gemx-swift.git",
+      "state" : {
+        "revision" : "5772a87d8ef57a87e11842d7daec13c48c487d9f",
+        "version" : "0.1.0"
       }
     },
     {
