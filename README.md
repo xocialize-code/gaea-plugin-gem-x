@@ -4,11 +4,9 @@ NVIDIA's **GEM-X** ([NVlabs/GEM-X](https://github.com/NVlabs/GEM-X)) as a [Gaea]
 plugin on MES Motion 0.1's `motion.capture`. It turns a video of one person, up to 60 seconds, into the motion of their body
 as a VRM Animation clip (`.vrma`), which VRM programs play. A second of video takes about 1.3 seconds on an M5 Max.
 
-It is built on [GaeaPluginKit](https://github.com/xocialize-code/gaea-plugin-kit) over `mlx-gemx-swift`, runs in its own
+It is built on [GaeaPluginKit](https://github.com/xocialize-code/gaea-plugin-kit) over
+[mlx-gemx-swift](https://github.com/xocialize/mlx-gemx-swift), runs in its own
 process, and speaks the Gaea Plugin Protocol v1.
-
-> **Not released.** GaeaPluginKit 0.17.0, mlx-engine-swift 0.88.0 and Gaea 1.18.0 are out. `mlx-gemx-swift` isn't, and the terms of
-> the weights are still the operator's to accept.
 
 ## What it offers
 
@@ -35,8 +33,8 @@ lists `LicenseRef-NVIDIA-Open-Model` in `policy.accepted`. The offer carries the
 - **Meta's DINOv3 License**: both image models are further-trained versions of DINOv3. *Built with DINOv3.*
 - **Meta's SAM License**, kept to in case it applies: the image models may come from SAM 3D Body, which NVIDIA doesn't state.
 
-This is a proposal: whether these terms are accepted, and what each clip says about them, is the operator's decision and is
-still open. Nothing is released before it.
+None of the three asks for a mark on what the model makes. Each clip has one all the same, so that whoever gets the clip knows. This is
+our reading, not legal advice; the licences themselves count.
 
 ## Weights
 
@@ -95,9 +93,7 @@ MODELS=<an empty folder> tools/acceptance-gem-x.sh <evidence dir> first
   `suite`.
 - `release.sh` (or the `release` workflow on a `v*` tag) builds, checks, notarizes and publishes.
 
-### Building it before `mlx-gemx-swift` is published
-
-`GEMX_SWIFT_PATH` points at the local `mlx-gemx-swift`. Everything else it needs is published.
+`GAEA_PLUGIN_KIT_PATH` and `GEMX_SWIFT_PATH` point at local checkouts of the kit and of `mlx-gemx-swift` while you work on them.
 
 ## CI secrets
 

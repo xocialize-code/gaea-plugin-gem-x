@@ -5,8 +5,7 @@ import PackageDescription
 // person to a VRM Animation clip. One worker executable built on GaeaPluginKit over mlx-gemx-swift's MLXGEMX package,
 // packaged as a signed .gaeaplugin by scripts/build-plugin.sh. AB-P-0022, step 8.
 //
-// GAEA_PLUGIN_KIT_PATH and GEMX_SWIFT_PATH point at local checkouts while you work on them. Both are needed for now:
-// GaeaPluginKit 0.17.0, mlx-engine-swift 0.88.0 and mlx-gemx-swift aren't released (README, Versions).
+// GAEA_PLUGIN_KIT_PATH and GEMX_SWIFT_PATH point at local checkouts while you work on them.
 let kitPath = Context.environment["GAEA_PLUGIN_KIT_PATH"]
 let gemxPath = Context.environment["GEMX_SWIFT_PATH"]
 

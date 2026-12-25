@@ -47,18 +47,12 @@ let capture = EngineOperation(MotionCaptures.operation, stages: stages, perform:
 
 // MARK: - The terms
 
-/// What each clip carries in its `asset.copyright` (Gaea writes it there, and puts the full stop after it).
-public let attribution = "Licensed by NVIDIA Corporation under the NVIDIA Open Model License. Built with DINOv3"
-
-/// Three sets of terms may bind who uses the weights: NVIDIA's, Meta's DINOv3 License (both image models are
-/// further-trained versions of it), and Meta's SAM License (GEM-X's image models may come through SAM 3D Body; NVIDIA
-/// doesn't say, so its limits are kept to). The operator accepts them before the model runs (`accepted_required`, which
-/// makes the offer opt-in), and so does each client's user (`user_accept_required`).
-public let licenseNotice = "GEM-X is licensed by NVIDIA Corporation under the NVIDIA Open Model License: commercial use is allowed. "
-    + "Built with DINOv3: its image models are further-trained versions of Meta's DINOv3, under the DINOv3 License "
-    + "(ai.meta.com/resources/models-and-libraries/dinov3-license). They may also come from Meta's SAM 3D Body, which NVIDIA "
-    + "doesn't state, so keep to the SAM License as well: not for military or warfare purposes, nuclear industries or "
-    + "applications, espionage, or the development or use of guns or illegal weapons. The weights are fetched from NVIDIA's own page and converted on this Mac, never passed on."
+/// Three sets of terms bind who uses the weights: NVIDIA's, Meta's DINOv3 License (both image models are further-trained
+/// versions of it), and Meta's SAM License (they may come from SAM 3D Body; NVIDIA doesn't say, so its limits are kept to).
+/// The operator accepts them before the model runs (`accepted_required`, which makes the offer opt-in), and so does each
+/// client's user (`user_accept_required`). The words are the package's, so a clip says the same whoever writes it: Gaea
+/// puts the credit in `asset.copyright` and the notice in `asset.extras.mes`.
+public let attribution = GEMXPackage.credit.attribution ?? "", licenseNotice = GEMXPackage.credit.notice ?? ""
 
 public let license: JSONValue = [
     "spdx": .string(SPDXLicense.nvidiaOpenModel.identifier), "commercial_use": true, "accepted_required": true,
