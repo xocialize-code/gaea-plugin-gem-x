@@ -7,8 +7,8 @@ as a VRM Animation clip (`.vrma`), which VRM programs play. A second of video ta
 It is built on [GaeaPluginKit](https://github.com/xocialize-code/gaea-plugin-kit) over `mlx-gemx-swift`, runs in its own
 process, and speaks the Gaea Plugin Protocol v1.
 
-> **Not released.** It needs GaeaPluginKit 0.17.0, mlx-engine-swift 0.88.0, `mlx-gemx-swift` and Gaea 1.18.0, none of which
-> is released yet. "Building it before the release" below says how it is built until then.
+> **Not released.** GaeaPluginKit 0.17.0, mlx-engine-swift 0.88.0 and Gaea 1.18.0 are out. `mlx-gemx-swift` isn't, and the terms of
+> the weights are still the operator's to accept.
 
 ## What it offers
 
@@ -95,16 +95,9 @@ MODELS=<an empty folder> tools/acceptance-gem-x.sh <evidence dir> first
   `suite`.
 - `release.sh` (or the `release` workflow on a `v*` tag) builds, checks, notarizes and publishes.
 
-### Building it before the release
+### Building it before `mlx-gemx-swift` is published
 
-`GAEA_PLUGIN_KIT_PATH` and `GEMX_SWIFT_PATH` point at the local kit and `mlx-gemx-swift`. The engine is pinned exactly at a version
-that has no tag yet, so SwiftPM gets it from a private bare clone that has one:
-
-```bash
-swift package config set-mirror --original https://github.com/xocialize/mlx-engine-swift.git --mirror file://<bare clone tagged 0.88.0>
-```
-
-That writes `.swiftpm/configuration/mirrors.json`, which isn't committed. Delete it once 0.88.0 is out.
+`GEMX_SWIFT_PATH` points at the local `mlx-gemx-swift`. Everything else it needs is published.
 
 ## CI secrets
 
