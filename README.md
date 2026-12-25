@@ -2,11 +2,25 @@
 
 NVIDIA's **GEM-X** ([NVlabs/GEM-X](https://github.com/NVlabs/GEM-X)) as a [Gaea](https://github.com/xocialize-code/gaea)
 plugin on MES Motion 0.1's `motion.capture`. It turns a video of one person, up to 60 seconds, into the motion of their body
-as a VRM Animation clip (`.vrma`), which VRM programs play. A second of video takes about 1.3 seconds on an M5 Max.
+as a VRM Animation clip (`.vrma`), which VRM programs play. A second of video takes 1.3 to 1.4 seconds on an M5 Max.
 
 It is built on [GaeaPluginKit](https://github.com/xocialize-code/gaea-plugin-kit) over
 [mlx-gemx-swift](https://github.com/xocialize/mlx-gemx-swift), runs in its own
 process, and speaks the Gaea Plugin Protocol v1.
+
+## Install
+
+It needs [Gaea](https://github.com/xocialize-code/gaea/releases) 1.18.0 or later. The model stays off until you turn it on, because it has [terms](#off-until-its-terms-are-accepted) to accept:
+
+```bash
+gaea plugins add https://github.com/xocialize-code/gaea-plugin-gem-x
+```
+
+```bash
+gaea models enable gem-x
+```
+
+The first request fetches 7.1 GB from NVIDIA's page and converts it, which takes about two minutes on a fast connection.
 
 ## What it offers
 
@@ -54,22 +68,22 @@ runs no pickle code. The conversion (3.7 GB) is stored beside them in the models
 
 ## Checked
 
-Measured on 2026-12-25 on an M5 Max (128 GB, macOS 27.4) by `tools/acceptance-gem-x.sh`, with the signed bundle through Gaea's release
-stand-in: `first` with a local build of Gaea 1.18.0, the others with the published one. The test videos and the evidence aren't public.
+Measured on 2026-12-25 on an M5 Max (128 GB, macOS 27.4) by `tools/acceptance-gem-x.sh`, with this plugin's 0.1.0 installed
+from GitHub into the published Gaea 1.18.0. The test videos and the evidence aren't public.
 
 | Part | Result |
 |---|---|
-| `first`: from an empty models folder | **9 passed, 0 failed.** Refused until the operator turns it on, and until the request accepts the terms. Then it downloads 7.1 GB, converts and runs: 121 s from the request to the clip, at that day's 65 MB/s |
+| `first`: from an empty models folder | **9 passed, 0 failed.** Refused until the operator turns it on, and until the request accepts the terms. Then it downloads 7.1 GB, converts and runs: 128 s from the request to the clip, on that day's connection |
 | `asks`: each parameter and warning, the bar | **15 passed, 0 failed** |
 | `refusals`: each error, cancelling | **16 passed, 0 failed.** The worker stops within 0.01 s of a cancel, and the same worker then gives the same clip |
 | `same`: 14 films and ten real clips | **2 passed, 0 failed.** Every clip has the same numbers as `gem-x-inproc`'s, which runs the same package without Gaea |
-| `minute`: a minute of 1080p | **9 passed, 0 failed.** 79.4 s (1.32 s for each second), 4.14 GB at most. Cancelled in the middle, the worker stops within 0.03 s |
+| `minute`: a minute of 1080p | **9 passed, 0 failed.** 83.8 s (1.40 s for each second; 79.4 s in the run before the release), 4.15 GB at most. Cancelled in the middle, the worker stops within 0.04 s |
 | `suite`: MES's conformance suite | **40 passed, 0 failed**, 97 skipped (operations this plugin doesn't have). All 12 Motion tests pass |
 
-- **The bar** never goes backwards, is never still for more than 0.8 s during a run, and gives each phase the share of the bar that it takes of the time. On the very first use the download has a bar of its own, and the
-  conversion after it is **silent for 4.3 s**, over the 3 s set for it.
+- **The bar** never goes backwards, is never still for more than 0.9 s during a run, and gives each phase the share of the bar that it takes of the time. On the very first use the download has a bar of its own, and the
+  conversion after it is **silent for 4.4 s**, over the 3 s set for it.
 - **One session of `suite` doesn't pass `validate.py`.** That is Gaea's: when a job is cancelled just before it starts, Gaea sends `cancel` before `run` (AB-T-0783). The worker does what it is told.
-- `scripts/check-plugin.sh` passes, with its control.
+- `scripts/check-plugin.sh` passes, with its control. On GitHub's machines, which have no graphics card, it checks only the signature, the launch and the hello.
 
 ## Build, check, release
 
